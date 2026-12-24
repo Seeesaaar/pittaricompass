@@ -1,0 +1,100 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 16px;
+  font-family: "Hiragino Maru Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+  color: #24324a;
+  background-color: #eef3f8;
+  background-image:
+    linear-gradient(#d8e3ee 1px, transparent 1px),
+    linear-gradient(90deg, #d8e3ee 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.game {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 20px;
+  text-align: center;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 8px 28px rgba(36, 50, 74, .15);
+}
+
+h1 { margin: 0; font-size: 1.7rem; }
+.lead, .hint { margin: 6px 0; font-size: .85rem; color: #66748c; }
+
+.status {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+  font-size: .9rem;
+}
+
+.target { margin: 12px 0 4px; }
+.target strong { font-size: 2.8rem; color: #d9480f; vertical-align: middle; }
+
+/* コンパス */
+#board {
+  width: 100%;
+  height: auto;
+  touch-action: none; /* スマホでドラッグ中に画面が動かないように */
+  user-select: none;
+  cursor: grab;
+}
+#board:active { cursor: grabbing; }
+.hit { fill: transparent; }
+.metal { fill: #aab4c3; stroke: #5d6a80; stroke-width: 1.5; }
+.needle { fill: #3d4658; }
+.pencil { fill: #2f9e62; stroke: #1f6e44; }
+.wood { fill: #e8c28c; }
+.lead-tip { fill: #333; }
+.holder { fill: #5d6a80; }
+.knob { fill: #3d4658; }
+.joint { fill: #c9d1dc; stroke: #5d6a80; stroke-width: 3; }
+.screw { fill: #5d6a80; }
+
+.answer { display: none; }
+.answer.show { display: inline; }
+.answer line { stroke: #d9480f; stroke-width: 3; stroke-dasharray: 9 7; }
+
+/* ボタン */
+button {
+  font: inherit;
+  font-weight: bold;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+button:disabled { opacity: .4; cursor: default; }
+button:focus-visible { outline: 3px solid #f59f00; outline-offset: 2px; }
+
+.controls { display: flex; justify-content: center; gap: 12px; margin: 8px 0 12px; }
+.sub { padding: 8px 18px; color: #24324a; background: #e3e9f2; }
+.main-btn { width: 100%; padding: 14px; font-size: 1.15rem; color: #fff; background: #2563c9; }
+
+/* 結果 */
+.result { margin-top: 16px; padding: 12px; border-radius: 12px; background: #f5f7fb; }
+.result p { margin: 4px 0; }
+.result .rank { width: fit-content; margin: 4px auto; font-size: 3.6rem; font-weight: bold; line-height: 1.1; animation: stamp .35s ease-out; }
+.title { font-size: 1.2rem; font-weight: bold; }
+.rank-S { color: #d99a00; }
+.rank-A { color: #d9480f; }
+.rank-B { color: #2f9e62; }
+.rank-C { color: #2563c9; }
+.rank-D { color: #66748c; }
+
+@keyframes stamp {
+  from { transform: scale(2); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .rank { animation: none; } }
+
+details { margin-top: 16px; font-size: .85rem; }
+summary { cursor: pointer; }
+table { width: 100%; margin-top: 8px; border-collapse: collapse; }
+th, td { padding: 6px; border-bottom: 1px solid #e3e9f2; }

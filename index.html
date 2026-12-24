@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ぴったりコンパス｜角度当てゲーム</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game">
+    <header>
+      <h1>ぴったりコンパス</h1>
+      <p class="lead">分度器なしで、指定の角度にコンパスを開こう</p>
+    </header>
+
+    <div class="status">
+      <span id="round"></span>
+      <span>合計 <b id="total">0</b> 点</span>
+      <span>自己ベスト <b id="best">-</b></span>
+    </div>
+
+    <p class="target">お題 <strong id="target">--</strong></p>
+
+    <svg id="board" viewBox="0 0 600 400" role="img" aria-label="コンパス。脚をドラッグすると開きます">
+      <!-- 正解の線（判定後に表示） -->
+      <g id="answer" class="answer">
+        <line id="answerL" x1="300" y1="90"></line>
+        <line id="answerR" x1="300" y1="90"></line>
+      </g>
+
+      <!-- 針の脚（左） -->
+      <g id="needleLeg" class="leg">
+        <rect class="hit" x="270" y="90" width="60" height="270"></rect>
+        <path class="metal" d="M292 90 L308 90 L305 310 L295 310 Z"></path>
+        <path class="needle" d="M297 310 L303 310 L300 350 Z"></path>
+      </g>
+
+      <!-- 鉛筆の脚（右） -->
+      <g id="pencilLeg" class="leg">
+        <rect class="hit" x="270" y="90" width="60" height="270"></rect>
+        <path class="metal" d="M292 90 L308 90 L305 250 L295 250 Z"></path>
+        <rect class="pencil" x="293" y="225" width="14" height="100"></rect>
+        <path class="wood" d="M293 325 L307 325 L300 350 Z"></path>
+        <path class="lead-tip" d="M297.2 340 L302.8 340 L300 350 Z"></path>
+        <rect class="holder" x="289" y="240" width="22" height="24" rx="4"></rect>
+      </g>
+
+      <!-- つまみと関節 -->
+      <rect class="knob" x="291" y="42" width="18" height="36" rx="5"></rect>
+      <circle class="joint" cx="300" cy="90" r="20"></circle>
+      <circle class="screw" cx="300" cy="90" r="7"></circle>
+    </svg>
+
+    <p class="hint">脚をドラッグ。微調整はボタンか矢印キー</p>
+
+    <div class="controls">
+      <button type="button" id="closeBtn" class="sub">◀ 少し閉じる</button>
+      <button type="button" id="openBtn" class="sub">少し開く ▶</button>
+    </div>
+    <button type="button" id="mainBtn" class="main-btn">この角度で決定！</button>
+
+    <section id="result" class="result" aria-live="polite" hidden>
+      <p id="rank" class="rank"></p>
+      <p id="title" class="title"></p>
+      <p id="detail"></p>
+    </section>
+
+    <details>
+      <summary>格付けの基準</summary>
+      <table>
+        <thead><tr><th>ランク</th><th>誤差</th><th>称号</th></tr></thead>
+        <tbody id="rankTable"></tbody>
+      </table>
+    </details>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
